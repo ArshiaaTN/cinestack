@@ -1,0 +1,58 @@
+erDiagram
+    HALL ||--o{ SEAT : contains
+    SEATTYPE ||--o{ SEAT : "categorizes"
+    HALL ||--o{ SHOWTIME : hosts
+    MOVIE ||--o{ SHOWTIME : "is screened in"
+    MOVIE }o--o{ GENRE : "belongs to"
+    MOVIE ||--o{ CREDIT : has
+    PERSON ||--o{ CREDIT : has
+
+    HALL {
+        int id PK
+        string name
+        int cleaning_buffer "default 15 min"
+    }
+
+    SEAT {
+        int id PK
+        int hall_id FK
+        string row "letter, max 26"
+        int number
+        int seat_type_id FK
+    }
+
+    SEATTYPE {
+        int id PK
+        string name "Regular / VIP"
+    }
+
+    MOVIE {
+        int id PK
+        string title
+        int duration "minutes"
+    }
+
+    GENRE {
+        int id PK
+        string name
+    }
+
+    PERSON {
+        int id PK
+        string full_name
+    }
+
+    CREDIT {
+        int id PK
+        int movie_id FK
+        int person_id FK
+        string role "actor / director / writer"
+    }
+
+    SHOWTIME {
+        int id PK
+        int movie_id FK
+        int hall_id FK
+        datetime start_time
+        datetime end_time "computed and persisted"
+    }
